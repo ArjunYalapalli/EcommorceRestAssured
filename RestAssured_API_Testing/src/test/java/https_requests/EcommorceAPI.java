@@ -22,7 +22,7 @@ public class EcommorceAPI {
 		RequestSpecification logInBase = new RequestSpecBuilder().setBaseUri("https://rahulshettyacademy.com")
 				.setContentType(ContentType.JSON).build();
 
-		// POST--LogIn Test
+		// POST--LogIn Test 
 		LoginData login = new LoginData();
 		login.setUserEmail("arjunyalapalli44@gmail.com");
 		login.setUserPassword("Arjun@123");
@@ -35,7 +35,7 @@ public class EcommorceAPI {
 
 		System.out.println(token);
 
-		// POST--Create Product
+		// POST--Create Product by passing userID from above step and extracting productID from response for further use in place order and delete product
 		RequestSpecification createProductBase = new RequestSpecBuilder().setBaseUri("https://rahulshettyacademy.com")
 				.addHeader("Authorization", token).build();
 
@@ -51,20 +51,20 @@ public class EcommorceAPI {
 		String productID = jsonData.get("productId");
 		System.out.println(productID);
 
-		// POST--Add Order
+		// POST--Place Order by passing productID from above step
 
 		RequestSpecification addOrderBase = new RequestSpecBuilder().setBaseUri("https://rahulshettyacademy.com")
 				.addHeader("Authorization", token).setContentType(ContentType.JSON).build();
-		// Create Order object
+		// Create Order object and set the productID
 		Orders order1 = new Orders();
 		order1.setCountry("India");
 		order1.setProductOrderedId(productID);
 
-		// Add to List
+		// Add to List of Orders
 		List<Orders> orderList = new ArrayList<>();
 		orderList.add(order1);
 
-		// Set into PlaceOrder
+		// Set into PlaceOrder object
 		PlaceOrder placeOrder = new PlaceOrder();
 		placeOrder.setOrders(orderList);
 
@@ -74,7 +74,7 @@ public class EcommorceAPI {
 		String orderID = jsonDataPlaceOrder.get("orders[0]");
 		System.out.println(orderID);
 
-		// GET--Get Order Details
+		// GET--Get Order Details by passing orderID from above step and extracting productOrderedId to use in delete product step
 		RequestSpecification getOrderDetailsBase = new RequestSpecBuilder().setBaseUri("https://rahulshettyacademy.com")
 				.addHeader("Authorization", token).setContentType(ContentType.JSON).addQueryParam("id", orderID)
 				.build();
@@ -86,7 +86,7 @@ public class EcommorceAPI {
 		String orderedProductID = getOrderJsonResponse.get("data.productOrderedId");
 		System.out.println(orderedProductID);
 
-		// DELETE--Delete product
+		// DELETE--Delete product by passing productID from above step
 		RequestSpecification deleteProductBase = new RequestSpecBuilder().setBaseUri("https://rahulshettyacademy.com")
 				.addHeader("Authorization", token).setContentType(ContentType.JSON).build();
 

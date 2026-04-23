@@ -8,10 +8,7 @@ import java.io.IOException;
 import org.testng.Assert;
 
 import io.restassured.RestAssured;
-import io.restassured.builder.RequestSpecBuilder;
-import io.restassured.http.ContentType;
 import io.restassured.path.json.JsonPath;
-import io.restassured.specification.RequestSpecification;
 import utils.Payloads;
 
 public class PostAPI {
